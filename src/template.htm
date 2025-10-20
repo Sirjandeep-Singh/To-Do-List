@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+</head>
+<body>
+    <nav class="bar">
+        <button id="home">Home</button>
+        <button id="add">Add/New +</button>
+    </nav>
+    
+    <dialog id= "createProject">
+        <form action="">
+            <label for="titleProject">Title</label>
+            <input type="text" name="title" id="titleProject" required>
+            <label for="descriptionProject">Description</label>
+            <textarea name="descriptionProject" id="descriptionProject"></textarea>
+            <button type="submit" id ="submitProject">Submit</button>
+            <button type="close" id ="closeProject">Close</button>
+        </form>
+    </dialog>
+    <dialog id = "createItem">
+        <form action="">
+            <label for="titleItem">Title</label>
+            <input type="text" name="title" id="titleItem" required>
+            <label for="DescriptionItem">Description</label>
+            <textarea name="DescriptionItem" id="descriptionItem"></textarea>
+            <label for="startDate">Starting Date</label>
+            <input type="date" name="startDate" id="startDate">
+            <label for="endDate">Ending Date</label>
+            <input type="date" name="endDate" id="endDate">
+            <button type="submit" id ="submitItem">Submit</button>
+            <button type="close" id ="closeItem">Close</button>
+        </form>
+    </dialog>
+    <div class="content" id= "content">
+    </div>
+</body>
+</html>
