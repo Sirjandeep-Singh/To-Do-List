@@ -1,5 +1,7 @@
 import buildItemDOM from "./buildItemDOM";
 import buildProjectDOM from "./buildProjectDOM";
+import { saveContainer,loadContainer } from "./storage";
+
 const addcardEventListener = function(uqid, MyProjectContainer,state){
     let card = document.getElementById(uqid);
     let contentDiv = document.getElementById('content');
@@ -37,6 +39,8 @@ const addcardEventListener = function(uqid, MyProjectContainer,state){
                 MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse].
                 itemListArray.splice(index,1);  
             }
+
+            saveContainer(MyProjectContainer);
         }
         
         //3.Priority Up
@@ -48,6 +52,7 @@ const addcardEventListener = function(uqid, MyProjectContainer,state){
                 let temp = MyProjectContainer.ProjectListArray[index];
                 MyProjectContainer.ProjectListArray[index] = MyProjectContainer.ProjectListArray[index - 1];
                 MyProjectContainer.ProjectListArray[index - 1] = temp;
+                saveContainer(MyProjectContainer);
                 contentDiv.innerHTML = "";
                 buildProjectDOM(MyProjectContainer, state);
                 }
@@ -58,6 +63,7 @@ const addcardEventListener = function(uqid, MyProjectContainer,state){
                 let temp = MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse].itemListArray[index];
                 MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse].itemListArray[index] = MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse].itemListArray[index - 1];;
                 MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse].itemListArray[index - 1] = temp;
+                saveContainer(MyProjectContainer);
                 contentDiv.innerHTML = "";
                 buildItemDOM(MyProjectContainer, MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse],state);
                 }
@@ -73,6 +79,7 @@ const addcardEventListener = function(uqid, MyProjectContainer,state){
                 let temp = MyProjectContainer.ProjectListArray[index];
                 MyProjectContainer.ProjectListArray[index] = MyProjectContainer.ProjectListArray[index + 1];
                 MyProjectContainer.ProjectListArray[index + 1] = temp;
+                saveContainer(MyProjectContainer);
                 contentDiv.innerHTML = "";
                 buildProjectDOM(MyProjectContainer, state);
                 }
@@ -85,6 +92,7 @@ const addcardEventListener = function(uqid, MyProjectContainer,state){
                 let temp = MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse].itemListArray[index];
                 MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse].itemListArray[index] = MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse].itemListArray[index + 1];;
                 MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse].itemListArray[index + 1] = temp;
+                saveContainer(MyProjectContainer);
                 contentDiv.innerHTML = "";
                 buildItemDOM(MyProjectContainer, MyProjectContainer.ProjectListArray[MyProjectContainer.trackInUse],state);
                 }

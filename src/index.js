@@ -4,13 +4,20 @@ import ProjectContainer from "./projectContainer";
 import addcardEventListener from "./addeventlistener";
 import addItemDOM from "./addItemDOM";
 import gotohome from "./GoToHome";
+import { saveContainer,loadContainer } from "./storage";
+import buildProjectDOM from "./buildProjectDOM";
 
 const Flow = function(){
     //Project Container and Current State of webpage
     let MyProjectContainer = new ProjectContainer();
     let state = new String();
     state.value = "home"
-
+    //Load container
+    loadContainer(MyProjectContainer);
+    //load DOM If container is loaded
+    if(MyProjectContainer.ProjectListArray.length > 0){
+        buildProjectDOM(MyProjectContainer, state);
+    }
     //AddProject modal dialog
     let projectDialog = document.getElementById('createProject');
     let itemDialog = document.getElementById('createItem');
@@ -81,6 +88,7 @@ const Flow = function(){
         //reset form
         title.value = "";
         description.value = "";
+        saveContainer(MyProjectContainer);
     }); 
 
     //Item Event Listeners
@@ -91,10 +99,14 @@ const Flow = function(){
         //get fields from form
         const title = document.getElementById('titleItem');
         const description = document.getElementById('descriptionItem');
+        const startDate = document.getElementById('startDate');
+        const endDate = document.getElementById('endDate');
 
         //reset them
         title.value = "";
         description.value = "";
+        startDate.value = "";
+        endDate.value = "";
 
     });
 
@@ -142,6 +154,7 @@ const Flow = function(){
         description.value = "";
         startDate.value = "";
         endDate.value = "";
+        saveContainer(MyProjectContainer);
     });
 
     //Home Button and its event listener
